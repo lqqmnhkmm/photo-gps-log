@@ -1,6 +1,6 @@
 name: Flutter Android CI
 
-'on':
+on:
 push:
 branches:
 - master
