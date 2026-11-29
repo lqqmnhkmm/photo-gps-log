@@ -1,43 +1,53 @@
 name: Flutter Android CI
 
-on:
-push:
-branches:
-- master
-pull_request:
-branches:
-- master
-workflow_dispatch:
+on: [push, pull_request, workflow_dispatch]
 
 jobs:
-build:
-name: Build Flutter APK
-runs-on: ubuntu-latest
 
-steps:
-  - name: Checkout repository
-    uses: actions/checkout@v4
+  build:
 
-  - name: Set up Java
-    uses: actions/setup-java@v4
-    with:
-      distribution: temurin
-      java-version: '17'
+    name: Build Flutter APK
 
-  - name: Set up Flutter
-    uses: subosito/flutter-action@v2
-    with:
-      channel: stable
-      cache: true
+    runs-on: ubuntu-latest
 
-  - name: Get Flutter dependencies
-    run: flutter pub get
+    steps:
 
-  - name: Build APK
-    run: flutter build apk --release
+      - name: Checkout repository
 
-  - name: Upload APK artifact
-    uses: actions/upload-artifact@v4
-    with:
-      name: photo-gps-logger-apk
-      path: build/app/outputs/flutter-apk/app-release.apk
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+
+        uses: actions/setup-java@v4
+
+        with:
+
+          distribution: temurin
+
+          java-version: '17'
+
+      - name: Set up Flutter
+
+        uses: subosito/flutter-action@v2
+
+        with:
+
+          channel: stable
+
+      - name: Get Flutter dependencies
+
+        run: flutter pub get
+
+      - name: Build APK
+
+        run: flutter build apk --release
+
+      - name: Upload APK
+
+        uses: actions/upload-artifact@v4
+
+        with:
+
+          name: photo-gps-logger-apk
+
+          path: build/app/outputs/flutter-apk/app-release.apk
